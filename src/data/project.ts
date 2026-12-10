@@ -1,3 +1,5 @@
+const imageBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const project = {
   name: "ESSAI Apartments",
   developer: "Peacock Constructions",
@@ -29,7 +31,7 @@ export const navigation = [
 
 export const heroSlides = [
   {
-    src: "/images/exterior/IMG20260501102809.jpg",
+    src: `${imageBasePath}/images/exterior/IMG20260501102809.jpg`,
     alt: "Elevated view of the ESSAI Apartments front elevation, with balconies and a pale facade",
     eyebrow: "A residential address in Mahabage",
     title: "A considered place to",
@@ -38,7 +40,7 @@ export const heroSlides = [
       "Discover ESSAI Apartments by Peacock Constructions, at Welisara Watte, Mahabage.",
   },
   {
-    src: "/images/exterior/IMG20260501102805.jpg",
+    src: `${imageBasePath}/images/exterior/IMG20260501102805.jpg`,
     alt: "Angled view of the ESSAI Apartments building and its rows of balconies",
     eyebrow: "Modern Living. Timeless Design.",
     title: "Everyday living,",
@@ -112,49 +114,49 @@ export const galleryImages: {
   category: GalleryCategory;
 }[] = [
   {
-    src: "/images/exterior/IMG20260501102453.jpg",
+    src: `${imageBasePath}/images/exterior/IMG20260501102453.jpg`,
     alt: "Close view of the apartment facade partly framed by palm leaves",
     title: "A view across the facade",
     category: "Architecture",
   },
   {
-    src: "/images/exterior/IMG20260501102933.jpg",
+    src: `${imageBasePath}/images/exterior/IMG20260501102933.jpg`,
     alt: "Front elevation of the apartment building, seen beyond overhead utility wires",
     title: "The front elevation",
     category: "Architecture",
   },
   {
-    src: "/images/exterior/IMG20260501103054.jpg",
+    src: `${imageBasePath}/images/exterior/IMG20260501103054.jpg`,
     alt: "Angled view of the apartment building with a vehicle visible in the covered ground-floor area",
     title: "Ground-floor parking area",
     category: "Architecture",
   },
   {
-    src: "/images/bedrooms/IMG-20260502-WA0064.jpg",
+    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0064.jpg`,
     alt: "Unfurnished tiled room with sliding balcony doors still covered in protective film",
     title: "A bright, open room",
     category: "Interiors",
   },
   {
-    src: "/images/bedrooms/IMG-20260502-WA0065.jpg",
+    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0065.jpg`,
     alt: "Unfurnished tiled room photographed toward sliding balcony doors with protective film",
     title: "Room detail",
     category: "Interiors",
   },
   {
-    src: "/images/bedrooms/IMG-20260502-WA0070.jpg",
+    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0070.jpg`,
     alt: "Interior doorway looking into a bathroom with a toilet and shower enclosure",
     title: "Bathroom entrance",
     category: "Interiors",
   },
   {
-    src: "/images/bedrooms/IMG-20260502-WA0084.jpg",
+    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0084.jpg`,
     alt: "Unfurnished tiled room with a sliding balcony door and protective film on the glass",
     title: "A quiet interior",
     category: "Interiors",
   },
   {
-    src: "/images/bathrooms/IMG-20260502-WA0057.jpg",
+    src: `${imageBasePath}/images/bathrooms/IMG-20260502-WA0057.jpg`,
     alt: "Bathroom with vanity, toilet, tiled floor, and glass shower enclosure",
     title: "Bathroom fittings",
     category: "Bathroom",
