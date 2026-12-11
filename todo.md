@@ -37,7 +37,7 @@ These items are planned, not implemented by creating this checklist. See [plan.m
 - [x] Check visual quality, local responsive rendering and gallery behavior.
 - [x] Add and verify smaller responsive exterior image variants for mobile.
 - [x] Verify responsive image loading on a locally served GitHub Pages export.
-- [ ] After an approved deployment, verify the live GitHub Pages site.
+- [x] After an approved deployment, verify the live GitHub Pages site.
 
 ## 6. Video captions
 
