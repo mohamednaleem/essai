@@ -693,34 +693,17 @@ img {
   display: flex;
   width: min(310px, 100%);
   aspect-ratio: 1 / 1;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(197, 168, 115, 0.45);
   border-radius: 50%;
   margin: auto;
-  color: var(--gold);
+  background: #f8f5ed;
 }
 
-.developer-mark-top,
-.developer-mark-bottom {
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.developer-mark-name {
-  margin: 2px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(6rem, 13vw, 11rem);
-  letter-spacing: -0.1em;
-  line-height: 0.95;
-}
-
-.developer-mark-bottom {
-  margin-top: 9px;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 8px;
+.developer-logo {
+  width: 74%;
+  height: auto;
 }
 
 .developer-content {
@@ -2528,10 +2511,6 @@ html:has(.gallery-lightbox[open]) {
 
   .developer-mark {
     width: min(190px, 65vw);
-  }
-
-  .developer-mark-name {
-    font-size: 7rem;
   }
 
   .developer-content .display-heading {

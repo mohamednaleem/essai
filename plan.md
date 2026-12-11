@@ -211,6 +211,31 @@ Implement only the phase or subset requested. Reuse existing components and data
 - Physical mobile gallery gestures, WhatsApp handoff and visual review remain unverified. A verified video transcript/captions and clarification of the Maps listing's differing phone number remain outstanding. The page currently links to the confirmed Maps place but does not embed an interactive map; a third-party embed requires explicit approval. Current changes have not been committed or deployed.
 - The user subsequently approved committing and deploying these changes. Verify the GitHub Pages workflow and live site after pushing; keep the outstanding handover checks open.
 
+## Hero slide image quality
+
+- The user reported soft slides and supplied access to the original images. The uploaded previews used previously are 768–1,053 pixels wide, while the actual original files on disk are 1,086–1,468 pixels wide. Use the actual originals for the same five slides; do not replace or alter them.
+- Create separate full-original-resolution WebP derivatives at quality 88, without upscaling or cropping. Add them as larger responsive candidates for the hero only, retaining the existing smaller candidates, slide content and gallery behavior. Keep the GitHub Pages base path.
+- Check derivative dimensions, size and image quality against the originals and prior variants. Verify actual responsive selection and layout on mobile and desktop, existing gallery behavior, typecheck, and static asset paths. Do not run a full build, commit or deploy without separate approval.
+
+### Results
+
+- The earlier 768–1,053px measurements were of resized attachment snapshots, not the original PNG files in the supplied Downloads folder. The five original files are 1,086–1,468px wide. Five new full-resolution WebP files in `public/images/approved-2026/` total 923,150 bytes (123,464–242,362 bytes each); the PNG originals were not changed.
+- `src/data/project.ts` adds the larger candidates to the existing five hero slides only. Compared with prior variants upscaled to the original dimensions, full-resolution quality-88 WebP variants achieved higher measured PSNR on all five images. Results do not imply details beyond the originals can be recovered.
+- `npm run typecheck` and `git diff --check` passed. A script checked all hero candidate files, actual widths and descriptors for local and `/essai` base paths. Chromium selected the existing smaller variants at 375px/DPR 1 and the new originals-sized variants at 375px/DPR 2 and 1440px/DPR 1; all five loaded without horizontal overflow. Gallery zoom and close were checked.
+- No production build or deployment was performed for this change. The originals are still below 1,920px wide; very large or high-density screens can still look softer than with higher-resolution sources. User-device visual review remains open.
+
+## Developer section logo
+
+- The user chose to replace the `PC` placeholder with the existing ESSAI logo exactly as supplied, rather than a new Peacock Constructions logo. Reuse the current asset without modifying it; do not imply it is a separate official developer logo.
+- Update the developer section and its existing responsive styling, using a light background for the dark lettering and meaningful alternative text. Preserve the surrounding content, layout and pending hero image work.
+- Verify the logo loads and remains visible on mobile and desktop, check the Pages base path and run typecheck and diff checks. No build, commit or deployment without separate approval.
+
+### Results
+
+- Replaced the developer-section `PC` placeholder with the existing ESSAI logo and a warm ivory circular background in `src/app/page.tsx` and `src/app/globals.css`. The logo asset and other sections were not changed.
+- `npm run typecheck` and `git diff --check` passed. Chromium checks at 320, 375, 768 and 1440 pixels confirmed the logo loaded within its container, its alternative text and no horizontal overflow. A path check confirmed the existing local and `/essai` logo URLs; no production build or deployment was performed.
+- The user subsequently approved committing and deploying the logo and hero image changes; verify the Pages workflow and live site after pushing.
+
 ## தற்போதைய நிலை மற்றும் பணி குறிப்புகள்
 
 - 2026-12-11: `todo.md` மற்றும் தற்போதைய செயலியைப் படித்துச் சரிபார்த்தபோது பொதுவான WhatsApp தொடர்பு, இரண்டு வீட்டு வகைகளின் விவரங்கள், முகவரி மற்றும் map-search இணைப்பு இருந்தன. அப்போது தனியான viewing பொத்தானும் திட்டமிட்ட ஒப்பீடு மற்றும் இட மேம்பாடுகளும் முடிந்திருக்கவில்லை.

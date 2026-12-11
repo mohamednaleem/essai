@@ -1,10 +1,10 @@
 const imageBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const projectImage = (name: string, width = 768) => {
+const projectImage = (name: string, width = 768, heroWidth?: number) => {
   const path = `${imageBasePath}/images/approved-2026/${name}`;
   return {
     src: `${path}-${width}.webp`,
-    srcSet: `${path}-480.webp 480w, ${path}-${width}.webp ${width}w`,
+    srcSet: `${path}-480.webp 480w, ${path}-${width}.webp ${width}w${heroWidth ? `, ${path}-${heroWidth}.webp ${heroWidth}w` : ""}`,
   };
 };
 
@@ -44,7 +44,7 @@ export const navigation = [
 
 export const heroSlides = [
   {
-    ...projectImage("symmetrical-modern-apartment-facade", 1024),
+    ...projectImage("symmetrical-modern-apartment-facade", 1024, 1448),
     alt: "Illustrative front view of the apartment building",
     eyebrow: "A residential address in Mahabage",
     title: "A considered place to",
@@ -53,7 +53,7 @@ export const heroSlides = [
       "Discover ESSAI Apartments by Peacock Constructions, at Welisara Watte, Mahabage.",
   },
   {
-    ...projectImage("modern-apartment-facade-in-daylight"),
+    ...projectImage("modern-apartment-facade-in-daylight", 768, 1086),
     alt: "Illustrative view of the apartment facade",
     eyebrow: "Modern Living. Timeless Design.",
     title: "Everyday living,",
@@ -62,7 +62,7 @@ export const heroSlides = [
       "Explore two- and three-bedroom residences near Colombo–Negombo Road.",
   },
   {
-    ...projectImage("modern-living-room-and-kitchen-retreat", 1053),
+    ...projectImage("modern-living-room-and-kitchen-retreat", 1053, 1468),
     alt: "Illustrative furnished living room and kitchen",
     eyebrow: "Spaces to make your own",
     title: "A place for",
@@ -70,7 +70,7 @@ export const heroSlides = [
     description: "Explore the spaces and details of ESSAI Apartments.",
   },
   {
-    ...projectImage("modern-bedroom-with-tropical-balcony-views"),
+    ...projectImage("modern-bedroom-with-tropical-balcony-views", 768, 1086),
     alt: "Illustrative furnished room with a balcony door",
     eyebrow: "A considered home",
     title: "Room to",
@@ -78,7 +78,7 @@ export const heroSlides = [
     description: "Discover thoughtfully planned residences in Mahabage.",
   },
   {
-    ...projectImage("sage-green-kitchen-with-retro-backsplash"),
+    ...projectImage("sage-green-kitchen-with-retro-backsplash", 768, 1086),
     alt: "Illustrative styled kitchen with green cupboards",
     eyebrow: "Details for daily life",
     title: "Made for",

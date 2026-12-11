@@ -35,7 +35,9 @@ These items are planned, not implemented by creating this checklist. See [plan.m
 - [x] Add and verify gallery lightbox zoom controls, keyboard movement, and touch-emulated image panning.
 - [x] Add pinch zoom and verify two-finger gestures with browser touch emulation.
 - [x] Hide lightbox scrollbars while preserving image panning and background scroll restoration.
-- [ ] Confirm visual quality and image choices with the user on their devices; source images are 768–1,053 pixels wide.
+- [x] Use larger responsive hero variants generated from the supplied original files.
+- [x] Replace the developer-section placeholder with the existing ESSAI logo as requested.
+- [ ] Confirm hero visual quality and image choices with the user on their devices; hero originals are 1,086–1,468 pixels wide.
 - [ ] Check gallery pinch zoom and touch panning on physical mobile devices.
 - [ ] Get user feedback on the warm ivory header and logo presentation.
 

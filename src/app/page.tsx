@@ -109,9 +109,14 @@ export default function Home() {
 
       <section className="developer-section section-pad">
         <Reveal className="developer-mark">
-          <span className="developer-mark-top">A development by</span>
-          <span className="developer-mark-name">PC</span>
-          <span className="developer-mark-bottom">Peacock Constructions</span>
+          <Image
+            className="developer-logo"
+            src={logoUrl}
+            alt="ESSAI Apartments by Peacock Constructions"
+            width={768}
+            height={859}
+            sizes="(max-width: 620px) 140px, 230px"
+          />
         </Reveal>
         <Reveal delay={0.1} className="developer-content">
           <div className="section-index section-index-dark">
