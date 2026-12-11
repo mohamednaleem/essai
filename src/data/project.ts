@@ -1,12 +1,15 @@
 const imageBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const exteriorImage = (name: string) => {
-  const path = `${imageBasePath}/images/optimized/exterior/${name}`;
+const projectImage = (name: string, width = 768) => {
+  const path = `${imageBasePath}/images/approved-2026/${name}`;
   return {
-    src: `${path}.webp`,
-    srcSet: `${path}-768.webp 768w, ${path}-1280.webp 1280w, ${path}.webp 2048w`,
+    src: `${path}-${width}.webp`,
+    srcSet: `${path}-480.webp 480w, ${path}-${width}.webp ${width}w`,
   };
 };
+
+export const logoUrl = `${imageBasePath}/images/approved-2026/essai-logo.webp`;
+export const videoPosterUrl = projectImage("symmetrical-modern-apartment-facade", 1024).src;
 
 export const project = {
   name: "ESSAI Apartments",
@@ -15,7 +18,7 @@ export const project = {
   address: "501C, 1st Lane, Welisara Watte, Mahabage, Sri Lanka",
   proximity: "Approximately 50 yards from Colombo–Negombo Road",
   mapUrl:
-    "https://www.google.com/maps/place/Welisara+Watta+1st+Ln,+Ragama,+Sri+Lanka/@7.0224942,79.9010395,18.25z/data=!4m10!1m2!2m1!1s501C,+1st+Lane,+Welisara+Watte,+Mahabage,+Sri+Lanka!3m6!1s0x3ae2f79ee224b2b9:0xa1cd8a8c5a70cb8d!8m2!3d7.0221199!4d79.9020264!15sCjM1MDFDLCAxc3QgTGFuZSwgV2VsaXNhcmEgV2F0dGUsIE1haGFiYWdlLCBTcmkgTGFua2GSAQVyb3V0ZeABAA!16s%2Fg%2F11frsfrb94?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
+    "https://www.google.com/maps/place/Essai+Apartment/@7.022596,79.9010346,18.68z/data=!4m14!1m7!3m6!1s0x3ae2f79ee4b8f441:0x4a0212d79a8153e3!2sPeoples+Hospital!8m2!3d7.0230024!4d79.8999263!16s%2Fg%2F12q4xz7hs!3m5!1s0x3ae2f774e06989c9:0xe4e3f781aec2c48a!8m2!3d7.0226309!4d79.9006298!16s%2Fg%2F11fp37qfrd?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
   phoneNumbers: [
     { display: "0777 801004", international: "+94777801004" },
     { display: "075 8158010", international: "+94758158010" },
@@ -41,8 +44,8 @@ export const navigation = [
 
 export const heroSlides = [
   {
-    ...exteriorImage("IMG20260501102809"),
-    alt: "Elevated view of the ESSAI Apartments front elevation, with balconies and a pale facade",
+    ...projectImage("symmetrical-modern-apartment-facade", 1024),
+    alt: "Illustrative front view of the apartment building",
     eyebrow: "A residential address in Mahabage",
     title: "A considered place to",
     highlight: "call home.",
@@ -50,13 +53,37 @@ export const heroSlides = [
       "Discover ESSAI Apartments by Peacock Constructions, at Welisara Watte, Mahabage.",
   },
   {
-    ...exteriorImage("IMG20260501102805"),
-    alt: "Angled view of the ESSAI Apartments building and its rows of balconies",
+    ...projectImage("modern-apartment-facade-in-daylight"),
+    alt: "Illustrative view of the apartment facade",
     eyebrow: "Modern Living. Timeless Design.",
     title: "Everyday living,",
     highlight: "thoughtfully planned.",
     description:
       "Explore two- and three-bedroom residences near Colombo–Negombo Road.",
+  },
+  {
+    ...projectImage("modern-living-room-and-kitchen-retreat", 1053),
+    alt: "Illustrative furnished living room and kitchen",
+    eyebrow: "Spaces to make your own",
+    title: "A place for",
+    highlight: "everyday living.",
+    description: "Explore the spaces and details of ESSAI Apartments.",
+  },
+  {
+    ...projectImage("modern-bedroom-with-tropical-balcony-views"),
+    alt: "Illustrative furnished room with a balcony door",
+    eyebrow: "A considered home",
+    title: "Room to",
+    highlight: "unwind.",
+    description: "Discover thoughtfully planned residences in Mahabage.",
+  },
+  {
+    ...projectImage("sage-green-kitchen-with-retro-backsplash"),
+    alt: "Illustrative styled kitchen with green cupboards",
+    eyebrow: "Details for daily life",
+    title: "Made for",
+    highlight: "living well.",
+    description: "Discover ESSAI Apartments by Peacock Constructions.",
   },
 ] as const;
 
@@ -115,7 +142,7 @@ export const facilities = [
   },
 ] as const;
 
-export type GalleryCategory = "Architecture" | "Interiors" | "Bathroom";
+export type GalleryCategory = "Architecture" | "Interiors" | "Bathroom" | "Facilities";
 
 export const galleryImages: {
   src: string;
@@ -125,52 +152,130 @@ export const galleryImages: {
   category: GalleryCategory;
 }[] = [
   {
-    ...exteriorImage("IMG20260501102453"),
-    alt: "Close view of the apartment facade partly framed by palm leaves",
-    title: "A view across the facade",
+    ...projectImage("symmetrical-modern-apartment-facade", 1024),
+    alt: "Illustrative front view of the apartment facade",
+    title: "Front elevation",
     category: "Architecture",
   },
   {
-    ...exteriorImage("IMG20260501102933"),
-    alt: "Front elevation of the apartment building, seen beyond overhead utility wires",
-    title: "The front elevation",
+    ...projectImage("modern-apartment-facade-in-daylight"),
+    alt: "Illustrative view of the facade under a blue sky",
+    title: "Facade view",
     category: "Architecture",
   },
   {
-    ...exteriorImage("IMG20260501103054"),
-    alt: "Angled view of the apartment building with a vehicle visible in the covered ground-floor area",
-    title: "Ground-floor parking area",
+    ...projectImage("bright-modern-shuttered-driveway-facade", 1024),
+    alt: "Illustrative view of the entrance and shutters",
+    title: "Entrance view",
     category: "Architecture",
   },
   {
-    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0064.jpg`,
-    alt: "Unfurnished tiled room with sliding balcony doors still covered in protective film",
-    title: "A bright, open room",
+    ...projectImage("modern-living-room-and-kitchen-retreat", 1053),
+    alt: "Illustrative furnished living room and kitchen",
+    title: "Living and kitchen",
     category: "Interiors",
   },
   {
-    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0065.jpg`,
-    alt: "Unfurnished tiled room photographed toward sliding balcony doors with protective film",
-    title: "Room detail",
+    ...projectImage("warm-minimalist-living-room"),
+    alt: "Illustrative furnished living room",
+    title: "Living room",
     category: "Interiors",
   },
   {
-    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0070.jpg`,
-    alt: "Interior doorway looking into a bathroom with a toilet and shower enclosure",
-    title: "Bathroom entrance",
+    ...projectImage("clean-empty-room-with-diamond-wall-light"),
+    alt: "Illustrative empty room with a wall light",
+    title: "Room view",
     category: "Interiors",
   },
   {
-    src: `${imageBasePath}/images/bedrooms/IMG-20260502-WA0084.jpg`,
-    alt: "Unfurnished tiled room with a sliding balcony door and protective film on the glass",
-    title: "A quiet interior",
+    ...projectImage("modern-room-with-palm-reflected-glass-door"),
+    alt: "Illustrative room with sliding glass doors and palm trees beyond",
+    title: "Room and balcony",
     category: "Interiors",
   },
   {
-    src: `${imageBasePath}/images/bathrooms/IMG-20260502-WA0057.jpg`,
-    alt: "Bathroom with vanity, toilet, tiled floor, and glass shower enclosure",
-    title: "Bathroom fittings",
+    ...projectImage("modern-bedroom-with-tropical-balcony-views"),
+    alt: "Illustrative furnished bedroom with balcony doors",
+    title: "Bedroom styling",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("bright-modern-room-with-glass-balcony-door"),
+    alt: "Illustrative empty room with balcony doors",
+    title: "Balcony doors",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("blurred-city-view-through-bedroom-doors"),
+    alt: "Illustrative furnished bedroom with sliding doors",
+    title: "Bedroom view",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("bright-minimalist-room-with-sliding-glass-door"),
+    alt: "Illustrative empty room with sliding doors",
+    title: "Room with sliding doors",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("sunlit-minimalist-bedroom-retreat"),
+    alt: "Illustrative furnished room with balcony doors",
+    title: "Bedroom and balcony",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("minimalist-interior-with-open-wooden-door"),
+    alt: "Illustrative empty room with open wooden door",
+    title: "Interior doorway",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("modern-warm-toned-hallway"),
+    alt: "Illustrative hallway with wooden doors",
+    title: "Hallway",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("modern-wood-tile-hallway-remodel"),
+    alt: "Illustrative hallway with stairs and wood-toned floor",
+    title: "Hallway and stairs",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("smooth-sage-green-kitchen-peninsula"),
+    alt: "Illustrative green kitchen and peninsula",
+    title: "Kitchen view",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("sage-green-kitchen-with-retro-backsplash"),
+    alt: "Illustrative styled green kitchen",
+    title: "Kitchen styling",
+    category: "Interiors",
+  },
+  {
+    ...projectImage("chatgpt-image-dec-11-2026-09-19-20-am"),
+    alt: "Illustrative bathroom with vanity and shower enclosure",
+    title: "Bathroom view",
     category: "Bathroom",
+  },
+  {
+    ...projectImage("warm-contemporary-spa-bathroom"),
+    alt: "Illustrative styled bathroom with vanity and shower enclosure",
+    title: "Bathroom styling",
+    category: "Bathroom",
+  },
+  {
+    ...projectImage("bright-parking-garage-with-suzuki-hatchback", 1024),
+    alt: "Illustrative covered parking area with a car",
+    title: "Covered parking",
+    category: "Facilities",
+  },
+  {
+    ...projectImage("geometric-rooftop-terrace-retreat"),
+    alt: "Illustrative rooftop view with tables",
+    title: "Rooftop view",
+    category: "Facilities",
   },
 ];
 

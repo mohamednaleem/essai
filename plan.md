@@ -57,11 +57,87 @@ Make it easier for visitors to understand ESSAI and enquire about a viewing whil
 - `src/app/page.tsx`-ல் link label மற்றும் அருகிலுள்ள விளக்கத்தை road link-க்கு ஏற்றவாறு மாற்றவும். Exact building location-ஐ developer-உடன் உறுதிப்படுத்த வேண்டும் என்ற குறிப்பைப் பாதுகாக்கவும்.
 - URL, Maps destination, keyboard focus, responsive layout மற்றும் typecheck-ஐச் சரிபார்க்கவும். புதிய landmarks அல்லது embed சேர்க்க வேண்டாம்.
 
+#### தேர்ந்தெடுத்த பணி: பயனர் உறுதிப்படுத்திய map pin
+
+- பயனர் வழங்கிய Essai Apartment Google Maps place link-ஐ location button மற்றும் footer address-ல் பயன்படுத்தவும். Road-only மற்றும் pin உறுதிப்படுத்தப்படவில்லை என்ற பழைய குறிப்புகளை அகற்றவும்; புதிய landmarks, travel times அல்லது map embed சேர்க்க வேண்டாம்.
+- `src/data/project.ts`, `src/app/page.tsx`, project notes மாற்றவும். URL, accessible labels மற்றும் responsive layout-ஐச் சரிபார்க்கவும்.
+
+#### Map pin முடிவு
+
+- பயனர் exact location என்று உறுதிப்படுத்திய Essai Apartment Google Maps place link, location button மற்றும் footer address-ல் சேர்க்கப்பட்டது. பழைய road-only விளக்கம் நீக்கப்பட்டது; address மற்றும் contact விவரங்கள் மாற்றப்படவில்லை.
+- Local browser-ல் இரண்டு links-லும் பயனர் வழங்கிய URL மற்றும் accessible labels சரிபார்க்கப்பட்டன. 320, 375, 768, 1440px அகலங்களில் map button மற்றும் horizontal overflow சோதிக்கப்பட்டது. Google Maps destination-ஐ இந்த முறை தனியாகத் திறந்து சோதிக்கவில்லை.
+
 ### 4. Gallery and branding
 
 - Incorporate the official logo and new photographs when supplied and approved. Retain the current gallery filters and accessible lightbox behavior.
 - Categorize and caption images only when the depicted rooms or facilities are known; do not present unverified facilities as completed.
 - Verify responsive images, alternative text, filters, keyboard navigation, and lightbox behavior.
+
+#### தேர்ந்தெடுத்த பணி: புதிய images மற்றும் logo
+
+- பயனர் கொடுத்த 21 property images-ஐ gallery-யில் பயன்படுத்தவும்; தேர்ந்த transparent glossy logo-ஐ header மற்றும் footer-ல் காட்டவும். ஐந்து hero slides மட்டும் இருக்க வேண்டும். பழைய photos website-ல் காட்டப்படாது; அவற்றின் original மற்றும் optimized files பாதுகாக்கப்படும்.
+- சில images digitally enhanced அல்லது staged என பயனர் தெரிவித்ததால், உறுதி செய்யப்படாத தனித்தனி images-க்கு actual status ஊகிக்காமல், hero மற்றும் gallery-ல் images illustrative என்றும் details மாறலாம் என்றும் தெளிவாகக் காட்டவும். Rooftop facility completion/operation பற்றி புதிய claim வேண்டாம்.
+- புதிய PNG originals-ஐ மாற்றாமல், source resolution-ஐ விடப் பெரிதாக்காத responsive WebP copies உருவாக்கவும். Video poster-ஐ புதிய image-க்கு மாற்றலாம்; original video, user-initiated playback மற்றும் audio fallback மாறக்கூடாது.
+- `src/data/project.ts`, header, hero, gallery, video poster மற்றும் தொடர்புடைய styles-ஐ மாற்றி, mobile/desktop layout, 5 slide controls, gallery/filter/lightbox, logo, performance, typecheck மற்றும் GitHub Pages base paths சரிபார்க்கவும். Full build/deploy அனுமதி இல்லாமல் செய்ய வேண்டாம்.
+
+#### செய்த வேலை மற்றும் சோதனை
+
+- தேர்ந்த logo header/footer-ல் சேர்க்கப்பட்டது; 5 hero slides மற்றும் 21 gallery images பயன்படுத்தப்பட்டன. Hero, gallery, lightbox மற்றும் video preview-ல் illustrative குறிப்பு உள்ளது. பழைய repository media files மற்றும் original video மாற்றப்படவில்லை.
+- `src/data/project.ts`, `src/components/site-header.tsx`, `src/components/hero-slider.tsx`, `src/components/project-gallery.tsx`, `src/components/experience-video.tsx`, `src/app/page.tsx`, `src/app/globals.css` மற்றும் `public/images/approved-2026/` மாற்றப்பட்டன. Documentation இங்கும் `todo.md`-லும் புதுப்பிக்கப்பட்டது.
+- 21 PNG source images மொத்தம் 30,624,562 bytes; source width-ஐ விடப் பெரிதாக்காத 42 WebP responsive copies மொத்தம் 2,006,766 bytes. Transparent logo-க்கு தனி lossless WebP (251,224 bytes). Source images 768–1,053 pixels அகலம்; பெரிய desktop-ல் clarity-ஐ user review செய்ய வேண்டும்.
+- `npm run typecheck`, `git diff --check`, 42 image width descriptors மற்றும் local/`/essai` URL-to-file checks pass ஆனது. Production Pages export இந்த மாற்றத்துக்காக இயக்கப்படவில்லை.
+- Local browser-ல் 320, 375, 768, 1440px அகலங்களில் ஐந்து slide controls, content overlap மற்றும் horizontal overflow சோதிக்கப்பட்டன. Gallery category counts, lightbox keyboard navigation/Escape, logo loading, reduced-motion slide selection மற்றும் video user-initiated playback/native controls சோதிக்கப்பட்டன. Video unmuted நிலையில் play ஆனது; உண்மையான audible sound மற்றும் fullscreen தனியாகச் சோதிக்கப்படவில்லை.
+- Original attachments மற்றும் பழைய repository images பாதுகாக்கப்பட்டுள்ளன. அந்த நேரத்தில் user device visual review, exact map pin, verified captions மற்றும் real-device WhatsApp check தேவைப்பட்டன. Commit/push/deploy செய்யப்படவில்லை.
+
+#### தேர்ந்தெடுத்த பணி: warm ivory header
+
+- Header-ஐ page top-ல் சற்று transparent warm ivory-ஆகவும், scroll செய்யும்போது solid ivory-ஆகவும் மாற்றவும். Header logo-வின் white box-ஐ நீக்கவும்; dark footer-ல் logo visibility பாதிக்காமல் பாதுகாக்கவும்.
+- Desktop links, enquiry action மற்றும் mobile menu button-க்கு light background-ல் தெரியும் dark colors பயன்படுத்தவும். Mobile menu panel, navigation behavior, fixed header மற்றும் scroll progress மாறக்கூடாது.
+- `src/components/site-header.tsx`, `src/app/globals.css` மற்றும் இந்த documentation மட்டும் மாற்றவும். Mobile/desktop, top/scrolled states, logo/menu contrast, keyboard focus, reduced motion மற்றும் horizontal overflow-ஐச் சோதிக்கவும்; typecheck இயக்கவும்.
+
+#### Header மாற்றத்தின் முடிவு
+
+- Header logo-வின் white box நீக்கப்பட்டது. Page top-ல் 96% opacity warm ivory header; scroll செய்ததும் solid ivory. Dark footer-ல் logo visibility-க்காக white background தக்கவைக்கப்பட்டது.
+- Desktop links மற்றும் mobile menu button dark color-க்கு மாற்றப்பட்டன; mobile panel dark background-ல் light text-ஐத் தக்கவைக்கிறது. Logo asset, fixed positioning, navigation links மற்றும் progress bar மாற்றப்படவில்லை.
+- `npm run typecheck`, `git diff --check` pass. Local browser-ல் 320, 375, 768, 1440px அகலங்களில் top/scrolled header, logo loading மற்றும் horizontal overflow சோதிக்கப்பட்டன. Mobile menu keyboard open/Escape, focus indicator, reduced-motion மற்றும் mobile/desktop தோற்றமும் சோதிக்கப்பட்டது.
+- User device-ல் header மற்றும் logo presentation பற்றிய feedback தேவை. Build, commit, push அல்லது deployment செய்யப்படவில்லை.
+
+#### தேர்ந்தெடுத்த பணி: gallery image zoom
+
+- ஏற்கனவே உள்ள gallery lightbox-ல் image zoom in, zoom out, reset controls சேர்க்கவும். பெரிதாக்கிய image-ன் வெவ்வேறு பகுதிகளை touch, mouse மற்றும் keyboard மூலம் பார்க்க முடியும்; slide மாறும்போது zoom reset ஆக வேண்டும்.
+- Existing gallery filters, previous/next, Escape, captions மற்றும் responsive images-ஐப் பாதுகாக்கவும். Image originals, dependencies அல்லது business content மாற்ற வேண்டாம்; source resolution-ஐ விட புதிய detail உருவாகாது.
+- `src/components/project-gallery.tsx`, `src/app/globals.css` மற்றும் project notes-ல் மட்டும் தேவையான மாற்றங்கள் செய்யவும். Mobile/desktop layout, keyboard, touch emulation, zoom reset, gallery navigation, overflow மற்றும் typecheck சரிபார்க்கவும்.
+
+#### Gallery zoom முடிவு
+
+- Lightbox-ல் 100%, 150%, 200% zoom in/out மற்றும் reset buttons சேர்க்கப்பட்டன. Zoom செய்த image-ஐ scroll, touch drag மற்றும் image-க்கு keyboard focus கொடுத்து arrow keys மூலம் நகர்த்தலாம். Slide மாற்றினால் zoom reset ஆகும்; zoom நேரத்தில் swipe/arrow slide navigation தற்காலிகமாக நிறுத்தப்பட்டு, reset செய்ததும் திரும்பும்.
+- `src/components/project-gallery.tsx`, `src/app/globals.css`, `plan.md`, `todo.md` மாற்றப்பட்டன. புதிய package சேர்க்கப்படவில்லை; images அல்லது originals மாற்றப்படவில்லை.
+- Local browser-ல் controls, keyboard movement, filtered gallery, next image, Escape, reopen, mouse wheel, reduced motion மற்றும் horizontal/vertical touch emulation சோதிக்கப்பட்டன. 320×568, 375×800, 768×900, 1440×800 அளவுகளில் controls/caption overlap மற்றும் horizontal overflow இல்லை.
+- `npm run typecheck` மற்றும் `git diff --check` pass ஆனது.
+- Physical mobile touch test இன்னும் செய்யப்படவில்லை; pinch-to-zoom சேர்க்கப்படவில்லை. அதிக zoom-ல் clarity source image resolution-ஐப் பொறுத்தது. Build/deploy செய்யப்படவில்லை.
+
+#### தேர்ந்தெடுத்த பணி: gallery pinch zoom
+
+- Gallery lightbox image-ல் இரண்டு விரல்களால் pinch in/out செய்ய அனுமதிக்கவும்; zoom limits மற்றும் ஏற்கனவே உள்ள zoom buttons, touch pan, slide swipe, keyboard navigation, Escape ஆகியவற்றைப் பாதுகாக்கவும்.
+- `src/components/project-gallery.tsx`, தேவையான styles மற்றும் project notes-ல் மட்டும் மாற்றவும். Realistic two-touch emulation, single-touch pan/swipe, zoom controls, slide reset, mobile/desktop layout, typecheck ஆகியவற்றைச் சோதிக்கவும். Actual device இல்லாவிட்டால் அதைப் பதிவு செய்யவும்.
+
+#### Pinch zoom முடிவு
+
+- Gallery image-ல் இரண்டு விரல்களால் 100–200% pinch in/out சேர்க்கப்பட்டது; இரண்டு விரல்களின் நடுப்பகுதியை மையமாக வைத்துப் படத்தை நகர்த்துகிறது. Existing zoom buttons, touch pan, single-finger slide swipe மற்றும் keyboard controls தக்கவைக்கப்பட்டன.
+- `src/components/project-gallery.tsx`, `src/data/project.ts`, `src/app/page.tsx`, `plan.md`, `todo.md` மாற்றப்பட்டன. Browser touch emulation-ல் pinch in/out, image pan, slide swipe, button/reset, keyboard movement, Escape மற்றும் page zoom மாறாதது சோதிக்கப்பட்டன. `npm run typecheck`, `git diff --check` pass ஆனது.
+- Physical Android/iOS device-ல் pinch மற்றும் pan இன்னும் சோதிக்கப்படவில்லை; user device check தேவை. Build, commit, push அல்லது deployment செய்யப்படவில்லை.
+
+#### தேர்ந்தெடுத்த பணி: gallery scrollbar
+
+- Gallery lightbox திறந்திருக்கும் போது பின்னால் உள்ள page scrollbar-ஐ மறைத்து, zoom செய்யப்பட்ட image-ன் scrollbars-ஐயும் மறைக்கவும். Lightbox மூடும்போது page scroll இயல்பாகத் திரும்ப வேண்டும்.
+- Scrollbar இல்லாதபோதும் touch pan/pinch, mouse drag/wheel, keyboard movement, zoom controls மற்றும் slide navigation வேலை செய்ய வேண்டும். `src/components/project-gallery.tsx`, `src/app/globals.css` மற்றும் project notes-ல் மட்டும் மாற்றவும்.
+- Mobile/desktop viewport-களில் scrollbar appearance, zoom movement, close/reopen, page scroll restoration, touch emulation, keyboard மற்றும் typecheck சோதிக்கவும். Actual device test செய்யப்படாவிட்டால் அதைப் பதிவு செய்யவும்.
+
+#### Gallery scrollbar முடிவு
+
+- Lightbox திறந்திருக்கும்போது page scroll lock செய்யப்படுகிறது; zoomed image scrollbars மறைக்கப்பட்டன. Image pan-க்கு mouse drag சேர்க்கப்பட்டது; touch pan/pinch, mouse wheel மற்றும் keyboard arrows தொடர்கின்றன. Lightbox மூடும்போது page scroll திரும்புகிறது.
+- `src/components/project-gallery.tsx`, `src/app/globals.css`, `plan.md`, `todo.md` மாற்றப்பட்டன. Local browser-ல் 320×568, 375×800, 768×900, 1440×800 அளவுகளில் scrollbars, controls மற்றும் overflow சோதிக்கப்பட்டன; mouse drag, keyboard, touch-emulated pinch/pan/swipe, Escape மற்றும் background scroll restoration சரிபார்க்கப்பட்டன.
+- Physical mobile device மற்றும் பிற browser engines-ல் சோதிக்கப்படவில்லை. Build, commit, push அல்லது deployment செய்யப்படவில்லை.
 
 ### 5. Media performance
 
@@ -110,15 +186,30 @@ Make it easier for visitors to understand ESSAI and enquire about a viewing whil
 
 ## Pending inputs
 
-- Official logo and permitted usage.
-- Approved photographs, accurate descriptions, and permission to use them.
 - Verified floor plans and their residence-type mappings, if available.
-- Confirmed location details and any approved landmark distances or travel times.
+- Approved landmark distances or travel times, if desired.
 - Verified caption transcript, language, and timing or approval of a transcription from the original video.
 
 ## Working and verification approach
 
 Implement only the phase or subset requested. Reuse existing components and data, keep the application backend-free unless explicitly approved, run `npm run typecheck` for code changes, and perform focused browser checks. Run a full build only when requested or approved. Update `todo.md` as work is actually completed or blocked.
+
+## Client handover review
+
+- Review the complete application, configuration, media references and current uncommitted changes. Fix confirmed defects and remove only demonstrably unused code without changing verified business content or intended functionality.
+- The user explicitly approved removing the 10 unused older original JPGs and their 15 unused WebP derivatives. Preserve all currently referenced assets, the original promotional video and its audio fallback.
+- Verify navigation, keyboard focus, enquiry validation and WhatsApp links, assistant, gallery zoom and touch, video, responsive layout, asset paths and errors with focused browser checks and typecheck. The user approved an isolated GitHub Pages production export; do not overwrite the workspace build or deploy.
+- Record actual changes, checks, unresolved client decisions and any blockers here and in `todo.md`. Do not commit, push or deploy.
+
+### Results
+
+- Fixed FAQ matching for location, contact and facilities questions containing generic apartment terms in `src/components/faq-assistant.tsx`. Preserved the unverified-information fallback.
+- In `src/components/enquiry-form.tsx`, reject whitespace-only required fields with an accessible error and focus the first invalid field. In `src/app/globals.css`, restore visible form keyboard focus, improve desktop navigation focus contrast and remove duplicated or overridden CSS rules.
+- Removed 10 explicitly approved old JPGs and their 15 unused WebP derivatives (30,777,721 bytes). Kept all 43 current image files and both original video and audio-fallback files.
+- `npm run typecheck` and `git diff --check` passed. Chromium checks covered FAQ topics and fallback, whitespace validation for all fields, a stubbed valid WhatsApp handoff, focus, mobile navigation, gallery zoom and navigation, video playback and audio synchronization, scroll progress and top control, no horizontal overflow at 320, 375, 768 and 1440 pixels, and floating-control separation.
+- With user approval, a GitHub Pages export was built in an isolated session directory. The locally served `/essai/` export returned 200, loaded 28 page images without failures, used the `/essai` image and video paths, contained the video and audio files, and displayed the supplied Maps place URL. No page errors or failed HTTP responses were observed during this check. The workspace's existing export was not overwritten.
+- Physical mobile gallery gestures, WhatsApp handoff and visual review remain unverified. A verified video transcript/captions and clarification of the Maps listing's differing phone number remain outstanding. The page currently links to the confirmed Maps place but does not embed an interactive map; a third-party embed requires explicit approval. Current changes have not been committed or deployed.
+- The user subsequently approved committing and deploying these changes. Verify the GitHub Pages workflow and live site after pushing; keep the outstanding handover checks open.
 
 ## தற்போதைய நிலை மற்றும் பணி குறிப்புகள்
 

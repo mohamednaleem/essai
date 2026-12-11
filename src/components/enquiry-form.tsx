@@ -7,6 +7,7 @@ import { project, whatsappHref } from "@/data/project";
 
 export default function EnquiryForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   const submitEnquiry = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -14,6 +15,16 @@ export default function EnquiryForm() {
     const name = String(formData.get("name") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
+    const emptyField = !name ? "name" : !phone ? "phone" : !message ? "message" : null;
+
+    if (emptyField) {
+      setError("Please enter your name, contact number and enquiry using more than spaces.");
+      const field = event.currentTarget.elements.namedItem(emptyField);
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
+
+    setError("");
     const enquiry = [
       `Hello, I am interested in ${project.name}.`,
       `Name: ${name}`,
@@ -68,6 +79,7 @@ export default function EnquiryForm() {
             required
           />
         </label>
+        {error && <p className="enquiry-error" role="alert">{error}</p>}
         <button className="button button-dark enquiry-submit" type="submit">
           {submitted ? "Continue on WhatsApp" : "Send via WhatsApp"}
           <ArrowUpRight size={17} />

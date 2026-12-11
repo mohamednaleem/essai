@@ -8,6 +8,7 @@ import {
   MoveUpRight,
   Ruler,
 } from "lucide-react";
+import Image from "next/image";
 import EnquiryForm from "@/components/enquiry-form";
 import HeroSlider from "@/components/hero-slider";
 import ProjectGallery from "@/components/project-gallery";
@@ -18,6 +19,7 @@ import FaqAssistant from "@/components/faq-assistant";
 import ExperienceVideo from "@/components/experience-video";
 import {
   facilities,
+  logoUrl,
   navigation,
   project,
   residences,
@@ -206,9 +208,8 @@ export default function Home() {
             ))}
           </ul>
           <p className="interior-note">
-            The photographs in the gallery show available room and bathroom
-            views. Specific layouts and room designations are not identified in
-            the supplied images.
+            Gallery images are illustrative and may be staged or enhanced.
+            Specific layouts and details should be confirmed with the developer.
           </p>
         </div>
       </section>
@@ -280,13 +281,12 @@ export default function Home() {
             href={project.mapUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="View road on Google Maps: Welisara Watta 1st Lane (opens in a new tab)"
+            aria-label="View ESSAI Apartments on Google Maps (opens in a new tab)"
           >
-            View road on Google Maps <MapPin size={16} aria-hidden="true" />
+            View on Google Maps <MapPin size={16} aria-hidden="true" />
           </a>
           <p className="location-note">
-            The map shows Welisara Watta 1st Lane, not an exact building pin.
-            Please confirm the exact location with the developer.
+            Find ESSAI Apartments using the Google Maps location.
           </p>
         </div>
         <div className="location-art" aria-hidden="true">
@@ -348,8 +348,8 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-identity">
-            <a className="footer-brand" href="#home">
-              ESSAI<span>.</span>
+            <a className="footer-brand" href="#home" aria-label="ESSAI Apartments home">
+              <Image className="brand-logo" src={logoUrl} alt="" width={768} height={859} />
             </a>
             <p>
               {project.name} <span>by</span> {project.developer}
@@ -370,7 +370,7 @@ export default function Home() {
               href={project.mapUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${project.address} — view Welisara Watta 1st Lane on Google Maps (opens in a new tab)`}
+              aria-label={`${project.address} — view ESSAI Apartments on Google Maps (opens in a new tab)`}
             >
               {project.address}
             </a>

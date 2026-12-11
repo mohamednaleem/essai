@@ -1,11 +1,22 @@
 "use client";
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { navigation, project } from "@/data/project";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { logoUrl, navigation, project } from "@/data/project";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const updateHeader = () => {
+      headerRef.current?.classList.toggle("is-scrolled", window.scrollY > 0);
+    };
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -16,12 +27,9 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <a className="brand-lockup" href="#home" aria-label="ESSAI Apartments home">
-        <span className="brand-monogram">E<span>.</span></span>
-        <span className="brand-name">
-          ESSAI <small>APARTMENTS</small>
-        </span>
+        <Image className="brand-logo" src={logoUrl} alt="" width={768} height={859} />
       </a>
 
       <nav className="desktop-nav" aria-label="Main navigation">

@@ -2,11 +2,11 @@
 
 import { Play, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { videoPosterUrl } from "@/data/project";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const videoUrl = `${basePath}/videos/essai-project.mp4`;
 const audioUrl = `${basePath}/videos/essai-project-audio.ogg`;
-const posterUrl = `${basePath}/images/optimized/exterior/IMG20260501102809-768.webp`;
 
 export default function ExperienceVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -55,13 +55,14 @@ export default function ExperienceVideo() {
           Experience <em>ESSAI.</em>
         </h2>
         <p>Discover the spaces, details and lifestyle that make ESSAI special.</p>
+        <p>Preview image is illustrative.</p>
       </div>
       <div className="experience-player">
         <video
           ref={videoRef}
           className="experience-video"
           src={videoUrl}
-          poster={posterUrl}
+          poster={videoPosterUrl}
           preload="none"
           playsInline
           controls={started}

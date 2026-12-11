@@ -17,10 +17,10 @@ const fallback = "I don't have verified information about that. Please contact t
 function answerQuestion(question: string) {
   const text = question.toLowerCase();
   if (/\b(price|prices|pricing|cost|costs|payment|payments|pay|rent|rental|available|availability|vacan\w*|sold|status|construction|completion|complete|completed|ready|when|discount|installment|instalment)\b|\bhow much\b/.test(text)) return fallback;
-  if (/\b(size|sizes|square|sq|feet|foot|bedroom|bedrooms|apartment|apartments|residence|residences|unit|units|type|types|layout|layouts|configuration|configurations)\b/.test(text)) return topics[0].answer;
   if (/\b(facilit\w*|amenit\w*|feature|features|lift|elevator|parking|park|gate|gates|rooftop|roof|gym|party)\b/.test(text)) return topics[1].answer;
   if (/\b(location|located|address|where|directions|road|mahabage)\b/.test(text)) return topics[2].answer;
   if (/\b(contact|phone|telephone|call|email|whatsapp|sales|number)\b/.test(text)) return topics[3].answer;
+  if (/\b(size|sizes|square|sq|feet|foot|bedroom|bedrooms|apartment|apartments|residence|residences|unit|units|type|types|layout|layouts|configuration|configurations)\b/.test(text)) return topics[0].answer;
   return fallback;
 }
 

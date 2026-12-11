@@ -68,7 +68,7 @@ export default function HeroSlider() {
         onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
         onFocusCapture={pauseForFocus}
         onBlurCapture={resumeAfterFocus}
-        aria-label="ESSAI Apartments exterior photographs"
+        aria-label="Illustrative views of ESSAI Apartments"
       >
         {heroSlides.map((slide, index) => {
           const Title = activeIndex === index ? "h1" : "h2";
@@ -101,6 +101,7 @@ export default function HeroSlider() {
                     {slide.title} <em>{slide.highlight}</em>
                   </Title>
                   <p className="hero-description">{slide.description}</p>
+                  <p className="hero-image-note">Illustrative image. Details may vary.</p>
                   <div className="hero-actions">
                     <a
                       className="button button-light"
