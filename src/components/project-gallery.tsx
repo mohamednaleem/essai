@@ -1,13 +1,13 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { A11y, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { galleryImages, type GalleryCategory } from "@/data/project";
 import Reveal from "@/components/reveal";
+import ResponsiveImage from "@/components/responsive-image";
 
 const categories: ("All" | GalleryCategory)[] = [
   "All",
@@ -112,8 +112,9 @@ export default function ProjectGallery() {
               onClick={() => openImage(image.src)}
               aria-label={`Open photograph: ${image.title}`}
             >
-              <Image
+              <ResponsiveImage
                 src={image.src}
+                responsiveSrcSet={image.srcSet}
                 alt={image.alt}
                 fill
                 sizes={
@@ -178,8 +179,9 @@ export default function ProjectGallery() {
                 <SwiperSlide key={image.src}>
                   <figure className="lightbox-figure">
                     <div className="lightbox-image-frame">
-                      <Image
+                      <ResponsiveImage
                         src={image.src}
+                        responsiveSrcSet={image.srcSet}
                         alt={image.alt}
                         fill
                         sizes="100vw"

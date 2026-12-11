@@ -1,13 +1,20 @@
 "use client";
 
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { FocusEvent } from "react";
 import { A11y, Autoplay, EffectFade, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
-import { heroSlides } from "@/data/project";
+import { heroSlides, whatsappHref } from "@/data/project";
+import ResponsiveImage from "@/components/responsive-image";
+
+const viewingHref = whatsappHref(
+  "Hello, I would like to request a viewing of ESSAI Apartments. Please share the available times.",
+);
+
+// Portrait photos can render wider than the viewport when covering the mobile hero.
+const heroImageSizes = "(max-width: 620px) max(100vw, 638px), max(100vw, 75vh)";
 
 export default function HeroSlider() {
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
@@ -73,14 +80,15 @@ export default function HeroSlider() {
                 aria-hidden={activeIndex !== index}
                 inert={activeIndex !== index}
               >
-                <Image
+                <ResponsiveImage
                   className="hero-image"
                   src={slide.src}
+                  responsiveSrcSet={slide.srcSet}
                   alt={slide.alt}
                   fill
-                  preload={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "auto"}
-                  sizes="100vw"
+                  sizes={heroImageSizes}
                   quality={88}
                 />
                 <div className="hero-image-overlay" aria-hidden="true" />
@@ -94,11 +102,23 @@ export default function HeroSlider() {
                   </Title>
                   <p className="hero-description">{slide.description}</p>
                   <div className="hero-actions">
-                    <a className="button button-light" href="#residences">
+                    <a
+                      className="button button-light"
+                      href={viewingHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Request an ESSAI Apartments viewing on WhatsApp (opens in a new tab)"
+                    >
+                      Book a viewing <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                    <a className="hero-text-link" href="#residences">
                       Explore residences <ArrowDownRight size={16} />
                     </a>
                     <a className="hero-text-link" href="#contact">
                       Enquire now <ArrowUpRight size={16} />
+                    </a>
+                    <a className="hero-text-link" href="#experience">
+                      Watch the film <Play size={14} fill="currentColor" aria-hidden="true" />
                     </a>
                   </div>
                 </div>

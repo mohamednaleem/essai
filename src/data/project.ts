@@ -1,11 +1,21 @@
 const imageBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+const exteriorImage = (name: string) => {
+  const path = `${imageBasePath}/images/optimized/exterior/${name}`;
+  return {
+    src: `${path}.webp`,
+    srcSet: `${path}-768.webp 768w, ${path}-1280.webp 1280w, ${path}.webp 2048w`,
+  };
+};
+
 export const project = {
   name: "ESSAI Apartments",
   developer: "Peacock Constructions",
   tagline: "Modern Living. Timeless Design.",
   address: "501C, 1st Lane, Welisara Watte, Mahabage, Sri Lanka",
   proximity: "Approximately 50 yards from Colombo–Negombo Road",
+  mapUrl:
+    "https://www.google.com/maps/place/Welisara+Watta+1st+Ln,+Ragama,+Sri+Lanka/@7.0224942,79.9010395,18.25z/data=!4m10!1m2!2m1!1s501C,+1st+Lane,+Welisara+Watte,+Mahabage,+Sri+Lanka!3m6!1s0x3ae2f79ee224b2b9:0xa1cd8a8c5a70cb8d!8m2!3d7.0221199!4d79.9020264!15sCjM1MDFDLCAxc3QgTGFuZSwgV2VsaXNhcmEgV2F0dGUsIE1haGFiYWdlLCBTcmkgTGFua2GSAQVyb3V0ZeABAA!16s%2Fg%2F11frsfrb94?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
   phoneNumbers: [
     { display: "0777 801004", international: "+94777801004" },
     { display: "075 8158010", international: "+94758158010" },
@@ -31,7 +41,7 @@ export const navigation = [
 
 export const heroSlides = [
   {
-    src: `${imageBasePath}/images/exterior/IMG20260501102809.jpg`,
+    ...exteriorImage("IMG20260501102809"),
     alt: "Elevated view of the ESSAI Apartments front elevation, with balconies and a pale facade",
     eyebrow: "A residential address in Mahabage",
     title: "A considered place to",
@@ -40,7 +50,7 @@ export const heroSlides = [
       "Discover ESSAI Apartments by Peacock Constructions, at Welisara Watte, Mahabage.",
   },
   {
-    src: `${imageBasePath}/images/exterior/IMG20260501102805.jpg`,
+    ...exteriorImage("IMG20260501102805"),
     alt: "Angled view of the ESSAI Apartments building and its rows of balconies",
     eyebrow: "Modern Living. Timeless Design.",
     title: "Everyday living,",
@@ -109,24 +119,25 @@ export type GalleryCategory = "Architecture" | "Interiors" | "Bathroom";
 
 export const galleryImages: {
   src: string;
+  srcSet?: string;
   alt: string;
   title: string;
   category: GalleryCategory;
 }[] = [
   {
-    src: `${imageBasePath}/images/exterior/IMG20260501102453.jpg`,
+    ...exteriorImage("IMG20260501102453"),
     alt: "Close view of the apartment facade partly framed by palm leaves",
     title: "A view across the facade",
     category: "Architecture",
   },
   {
-    src: `${imageBasePath}/images/exterior/IMG20260501102933.jpg`,
+    ...exteriorImage("IMG20260501102933"),
     alt: "Front elevation of the apartment building, seen beyond overhead utility wires",
     title: "The front elevation",
     category: "Architecture",
   },
   {
-    src: `${imageBasePath}/images/exterior/IMG20260501103054.jpg`,
+    ...exteriorImage("IMG20260501103054"),
     alt: "Angled view of the apartment building with a vehicle visible in the covered ground-floor area",
     title: "Ground-floor parking area",
     category: "Architecture",

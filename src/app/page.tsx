@@ -5,7 +5,6 @@ import {
   Building2,
   DoorOpen,
   MapPin,
-  MessageCircle,
   MoveUpRight,
   Ruler,
 } from "lucide-react";
@@ -14,6 +13,9 @@ import HeroSlider from "@/components/hero-slider";
 import ProjectGallery from "@/components/project-gallery";
 import Reveal from "@/components/reveal";
 import SiteHeader from "@/components/site-header";
+import ScrollControls from "@/components/scroll-controls";
+import FaqAssistant from "@/components/faq-assistant";
+import ExperienceVideo from "@/components/experience-video";
 import {
   facilities,
   navigation,
@@ -23,15 +25,16 @@ import {
   whatsappHref,
 } from "@/data/project";
 
-const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(project.address)}`;
-
 export default function Home() {
   return (
     <main>
+      <SiteHeader />
+      <ScrollControls />
       <section id="home" className="hero-shell">
-        <SiteHeader />
         <HeroSlider />
       </section>
+
+      <ExperienceVideo />
 
       <section id="about" className="intro-section section-pad">
         <div className="section-index">
@@ -262,19 +265,28 @@ export default function Home() {
               <em>Mahabage.</em>
             </h2>
           </Reveal>
-          <p className="location-address">{project.address}</p>
-          <p className="location-proximity">{project.proximity}</p>
+          <dl className="location-details">
+            <div>
+              <dt>Address</dt>
+              <dd className="location-address">{project.address}</dd>
+            </div>
+            <div>
+              <dt>Nearby road</dt>
+              <dd className="location-proximity">{project.proximity}</dd>
+            </div>
+          </dl>
           <a
             className="button button-dark"
-            href={mapSearchUrl}
+            href={project.mapUrl}
             target="_blank"
             rel="noreferrer"
+            aria-label="View road on Google Maps: Welisara Watta 1st Lane (opens in a new tab)"
           >
-            Open map search <MapPin size={16} />
+            View road on Google Maps <MapPin size={16} aria-hidden="true" />
           </a>
           <p className="location-note">
-            Map link uses the supplied address; no coordinates or map asset
-            were provided.
+            The map shows Welisara Watta 1st Lane, not an exact building pin.
+            Please confirm the exact location with the developer.
           </p>
         </div>
         <div className="location-art" aria-hidden="true">
@@ -293,7 +305,7 @@ export default function Home() {
             <strong>ESSAI</strong>
             <small>WELISARA WATTE</small>
           </div>
-          <span className="location-art-address">MAHABAGE · SRI LANKA</span>
+          <span className="location-art-address">Illustration only · not a map</span>
         </div>
       </section>
 
@@ -354,7 +366,12 @@ export default function Home() {
             ))}
           </nav>
           <div className="footer-contact">
-            <a href={mapSearchUrl} target="_blank" rel="noreferrer">
+            <a
+              href={project.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.address} — view Welisara Watta 1st Lane on Google Maps (opens in a new tab)`}
+            >
               {project.address}
             </a>
             {project.phoneNumbers.map((phone) => (
@@ -379,6 +396,7 @@ export default function Home() {
           <span>{project.tagline}</span>
         </div>
       </footer>
+      <FaqAssistant />
       <a
         className="whatsapp-float"
         href={`https://wa.me/${project.whatsappNumber}?text=${encodeURIComponent("Hello, I am interested in ESSAI Apartments. Please share more details about the residences.")}`}
@@ -386,7 +404,9 @@ export default function Home() {
         rel="noreferrer"
         aria-label="Enquire about ESSAI Apartments on WhatsApp"
       >
-        <MessageCircle size={19} strokeWidth={1.7} aria-hidden="true" />
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
         <span>WhatsApp</span>
       </a>
     </main>
